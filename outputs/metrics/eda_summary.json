@@ -1,0 +1,66 @@
+{
+  "train_rows": 3000888,
+  "test_rows": 28512,
+  "n_stores": 54,
+  "n_families": 33,
+  "n_series": 1782,
+  "train_start": "2013-01-01",
+  "train_end": "2017-08-15",
+  "test_start": "2017-08-16",
+  "test_end": "2017-08-31",
+  "zero_sales_ratio": 0.3129506999261552,
+  "oil_missing_count": 43,
+  "corr_oil_total_sales": -0.628,
+  "oil_pre_2015_mean": 95.63,
+  "oil_post_2016_mean": 45.59,
+  "earthquake_pre_mean": 752054.3,
+  "earthquake_post_mean": 886379.3,
+  "earthquake_lift_pct": 17.86,
+  "payday_mean": 645965.9,
+  "non_payday_mean": 636963.0,
+  "payday_lift_pct": 1.41,
+  "promo_yes_mean_sales": 1137.69,
+  "promo_no_mean_sales": 158.25,
+  "promo_ratio": 7.19,
+  "top5_families_million": {
+    "GROCERY I": 343.46,
+    "BEVERAGES": 216.95,
+    "PRODUCE": 122.7,
+    "CLEANING": 97.52,
+    "DAIRY": 64.49
+  },
+  "late_open_stores": [
+    {
+      "store_nbr": 20,
+      "first_active_month": "2015-02"
+    },
+    {
+      "store_nbr": 21,
+      "first_active_month": "2015-07"
+    },
+    {
+      "store_nbr": 22,
+      "first_active_month": "2015-10"
+    },
+    {
+      "store_nbr": 29,
+      "first_active_month": "2015-03"
+    },
+    {
+      "store_nbr": 36,
+      "first_active_month": "2013-05"
+    },
+    {
+      "store_nbr": 42,
+      "first_active_month": "2015-08"
+    },
+    {
+      "store_nbr": 52,
+      "first_active_month": "2017-04"
+    },
+    {
+      "store_nbr": 53,
+      "first_active_month": "2014-05"
+    }
+  ]
+}

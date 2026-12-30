@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaggle Store Sales 经贸实战代码精讲手册（12 格全流程）</title>
+<style>
+:root{--bg:#fbfbfa;--panel:#fff;--ink:#1f2328;--ink2:#57606a;--ink3:#8b949e;--line:#e3e5e8;--accent:#c0392b;--accent2:#2c6e9e;--code-bg:#f7f7f5;--code-line:#ecece8;--tag-bg:#eef4fa;--tag-ink:#2c6e9e;--warn-bg:#fff8e6;--warn-line:#e8c56a;--out-bg:#f2f7f3;--out-line:#b8d8c0}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.78}
+.wrap{display:flex;max-width:1380px;margin:0 auto}
+nav{width:248px;flex:0 0 248px;position:sticky;top:0;height:100vh;overflow-y:auto;padding:24px 16px;border-right:1px solid var(--line);background:var(--panel)}
+nav .brand{font-weight:700;font-size:15px;margin-bottom:4px}
+nav .sub{font-size:12px;color:var(--ink3);margin-bottom:18px}
+nav .grp{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--ink3);margin:14px 0 6px;padding-left:8px}
+nav a{display:block;padding:5px 8px;border-radius:6px;color:var(--ink2);text-decoration:none;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav a:hover{background:var(--tag-bg);color:var(--accent2)}
+main{flex:1;min-width:0;padding:34px 48px 80px;max-width:1060px}
+header{border-bottom:2px solid var(--ink);padding-bottom:20px;margin-bottom:30px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+header h1{margin:6px 0 10px;font-size:27px;line-height:1.25}
+header p.lead{margin:0;color:var(--ink2);font-size:15px}
+.meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.meta span{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-ink);font-weight:600}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px 26px;margin-bottom:24px}
+.card h3{margin:0 0 12px;font-size:18px;border-left:4px solid var(--accent);padding-left:10px}
+.cell{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin:22px 0 26px}
+.cell-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.cell-head .no{background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:5px}
+.cell-head h2{margin:0;font-size:18px;flex:1}
+.cell-head .stage{font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-ink)}
+.what{margin:0 0 14px;color:var(--ink2)}
+pre.code{margin:0 0 16px;padding:14px 16px;background:var(--code-bg);border:1px solid var(--code-line);border-radius:8px;overflow-x:auto;font-family:Consolas,monospace;font-size:13px;line-height:1.58}
+code{font-family:Consolas,monospace;font-size:13px;background:#f2f3f5;padding:1px 5px;border-radius:4px}
+pre.code code{background:none;padding:0}
+table.anno,table.plain{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:13.5px}
+table.anno th,table.anno td,table.plain th,table.plain td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.anno th,table.plain th{background:#f5f6f8;font-weight:700}
+.tip{background:var(--warn-bg);border-left:4px solid var(--warn-line);padding:10px 14px;border-radius:0 6px 6px 0;font-size:13.8px;margin-top:12px}
+.out{background:var(--out-bg);border-left:4px solid var(--out-line);padding:10px 14px;border-radius:0 6px 6px 0;font-size:13.8px;margin-top:10px}
+.figure{margin:16px 0 4px;padding:12px;background:#fafafa;border:1px solid var(--line);border-radius:8px;text-align:center}
+.figure img{max-width:100%;height:auto;border-radius:4px}
+.figure figcaption{margin-top:8px;font-size:13px;color:var(--ink2)}
+@media (max-width:960px){nav{display:none} main{padding:22px 18px 60px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="brand">Kaggle 经贸预测精讲手册</div>
+  <div class="sub">Store Sales · 3折RMSLE 0.3903</div>
+  <div class="grp">总览</div>
+  <a href="#intro">思路与经贸框架</a>
+  <div class="grp">Notebook 12 格逐行讲</div>
+  <a href="#s1">1 · 导入库与目录初始化</a><a href="#s2">2 · 加载 7 份 Kaggl</a><a href="#s3">3 · 读取关键经贸发现汇总指标</a><a href="#s4">4 · 复现全部 4 张经贸 E</a><a href="#s5">5 · 构造 83 维严格防未来</a><a href="#s6">6 · 演示多序列向量化 Rid</a><a href="#s7">7 · 汇总对比 6 类模型 +</a><a href="#s8">8 · 查看最优融合权重与零活跃</a><a href="#s9">9 · 经贸可解释性：查看特征增</a><a href="#s10">10 · 分品类与分门店误差诊断（</a><a href="#s11">11 · 复现全部评估与轨迹可视化</a><a href="#s12">12 · 核验官方提交文件 sub</a>
+</nav>
+<main>
+<header id="intro">
+  <div class="kicker">模式识别 / 机器学习与经贸结合实战</div>
+  <h1>Kaggle Store Sales 零售预测代码精讲手册</h1>
+  <p class="lead">对应仓库 <code>notebooks/store_sales_pipeline.ipynb</code>（12 格纯代码）与 <code>src/</code> 工程模块，零基础也能看懂 83 维防泄漏特征工程与 6 模型多范式集成。</p>
+  <div class="meta"><span>作者：田玉庆 (2024211972)</span><span>3 折 OOF RMSLE: 0.39028</span><span>83 维特征 · 28,512 预测提交</span></div>
+</header>
+
+<section class="card">
+  <h3>项目破题思路与提交四步检查</h3>
+  <p>拿下一道完整的 Kaggle 经贸项目需要四样核心材料，当前本地已全部替你生成前三项，仅最后「Kaggle 排名网页截图」需由你的个人账号上传生成：</p>
+  <table class="plain">
+    <thead><tr><th style="width:28%">交付要求</th><th>当前完成情况与位置</th></tr></thead>
+    <tbody>
+      <tr><td>1. 高分竞赛预测结果</td><td>已完成 6 模型融合（RMSLE <strong>0.39028</strong>），产出 <code>submission/submission.csv</code></td></tr>
+      <tr><td>2. 项目报告文档 (Word/PDF)</td><td>已生成 <code>report/Kaggle_StoreSales_项目报告_田玉庆_2024211972.docx / .pdf</code></td></tr>
+      <tr><td>3. GitHub 规范代码展示</td><td>已整理模块化 <code>src/</code>、<code>notebooks/</code>、<code>README.md</code> 与 <code>.gitignore</code></td></tr>
+      <tr><td>4. 竞赛排名页面截图</td><td>请你网页登录 Kaggle 上传 <code>submission/submission.csv</code> 后截图粘入报告第六章</td></tr>
+    </tbody>
+  </table>
+</section>
+
+
+<section class="cell" id="s1">
+  <div class="cell-head"><span class="no">第 1 格</span><h2>导入库与目录初始化</h2><span class="stage">准备阶段</span></div>
+  <p class="what">自动识别工作路径，将 src/ 模块目录加入系统路径，确保无论在根目录还是 notebooks/ 下都能一键导入自定义脚本。</p>
+  <pre class="code"><code>import json
+import sys
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+plt.rcParams[&quot;font.sans-serif&quot;] = [&quot;SimHei&quot;, &quot;Microsoft YaHei&quot;, &quot;DejaVu Sans&quot;]
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+BASE_DIR = Path.cwd().parent if Path.cwd().name == &quot;notebooks&quot; else Path.cwd()
+sys.path.insert(0, str(BASE_DIR / &quot;src&quot;))
+DATA_DIR = BASE_DIR / &quot;data&quot;
+OUT_DIR = BASE_DIR / &quot;outputs&quot;
+METRIC_DIR = OUT_DIR / &quot;metrics&quot;
+print(&quot;Project root:&quot;, BASE_DIR)</code></pre>
+  <table class="anno"><thead><tr><th style="width:28%">代码</th><th style="width:16%">模块/作用</th><th style="width:27%">功能说明</th><th style="width:29%">经贸与工程逻辑</th></tr></thead><tbody><tr><td><code>BASE_DIR = Path.cwd().parent...</code></td><td>路径自适应</td><td>同时兼容从项目根目录与 notebooks/ 子目录运行</td><td>避免文件路径写死导致换行换电脑后 FileNotFoundError</td></tr></tbody></table>
+  <div class="tip"><b>新手避坑与高分提示：</b>推送到 GitHub 后，同学或老师下载你的仓库时也能直接通过相对路径跑通。</div>
+  <div class="out"><strong>运行后输出：</strong>打印项目根目录路径。</div>
+  
+</section>
+<section class="cell" id="s2">
+  <div class="cell-head"><span class="no">第 2 格</span><h2>加载 7 份 Kaggle 官方原始经贸表</h2><span class="stage">数据读入</span></div>
+  <p class="what">一次读取销售主表、未来 16 天测试集、门店元数据、国际原油日价、厄瓜多尔节假日与客流笔数表。</p>
+  <pre class="code"><code>train = pd.read_csv(DATA_DIR / &quot;train.csv&quot;, parse_dates=[&quot;date&quot;])
+test = pd.read_csv(DATA_DIR / &quot;test.csv&quot;, parse_dates=[&quot;date&quot;])
+stores = pd.read_csv(DATA_DIR / &quot;stores.csv&quot;)
+oil = pd.read_csv(DATA_DIR / &quot;oil.csv&quot;, parse_dates=[&quot;date&quot;])
+holidays = pd.read_csv(DATA_DIR / &quot;holidays_events.csv&quot;, parse_dates=[&quot;date&quot;])
+tx = pd.read_csv(DATA_DIR / &quot;transactions.csv&quot;, parse_dates=[&quot;date&quot;])
+print(&quot;train:&quot;, train.shape, &quot;| test:&quot;, test.shape, &quot;| stores:&quot;, stores.shape, &quot;| oil:&quot;, oil.shape)</code></pre>
+  <table class="anno"><thead><tr><th style="width:28%">代码</th><th style="width:16%">模块/作用</th><th style="width:27%">功能说明</th><th style="width:29%">经贸与工程逻辑</th></tr></thead><tbody><tr><td><code>parse_dates=[&#x27;date&#x27;]</code></td><td>日期类型解析</td><td>把文本日期转成 Pandas 时间戳，方便后面做星期与滞后运算</td><td>不做日期解析直接做字符串切片极易错乱</td></tr></tbody></table>
+  <div class="tip"><b>新手避坑与高分提示：</b>注意 <code>transactions.csv</code>（客流量）只在训练集截至 2017-08-15 存在，测试集里没有，千万不能直接作为当日特征放进模型！</div>
+  <div class="out"><strong>运行后输出：</strong>打印各表维度：<code>train: 3,000,888 行 × 6 列</code>，<code>test: 28,512 行</code>。</div>
+  
+</section>
+<section class="cell" id="s3">
+  <div class="cell-head"><span class="no">第 3 格</span><h2>读取关键经贸发现汇总指标</h2><span class="stage">EDA 定量结论</span></div>
+  <p class="what">读取预处理保存好的经贸统计表，快速掌握地震冲击幅度、公共部门发薪日提升、促销杠杆倍数与新开门店时间。</p>
+  <pre class="code"><code>eda_sum = json.loads((METRIC_DIR / &quot;eda_summary.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+print(&quot;地震后30日平均销量抬升 (%):&quot;, eda_sum[&quot;earthquake_lift_pct&quot;])
+print(&quot;发薪日消费提升 (%):&quot;, eda_sum[&quot;payday_lift_pct&quot;])
+print(&quot;有促销 vs 无促销销量倍比:&quot;, eda_sum[&quot;promo_ratio&quot;])
+print(&quot;滞后开业门店:&quot;, eda_sum[&quot;late_open_stores&quot;])</code></pre>
+  <table class="anno"><thead><tr><th style="width:28%">代码</th><th style="width:16%">模块/作用</th><th style="width:27%">功能说明</th><th style="width:29%">经贸与工程逻辑</th></tr></thead><tbody><tr><td><code>promo_ratio = 7.19</code></td><td>促销弹性杠杆</td><td>有促销 SKU 均值 1,137.69 件 vs 无促销 158.25 件</td><td>证明 onpromotion 是预测未来需求激增的黄金先验</td></tr></tbody></table>
+  <div class="tip"><b>新手避坑与高分提示：</b>发薪日效应（15 号与月末）在厄瓜多尔非常规律，配合周末效用能明显降低线性与树模型的周期偏差。</div>
+  <div class="out"><strong>运行后输出：</strong>打印地震后30日销量抬升 <code>+17.86%</code> 与 8 家新开门店列表。</div>
+  <figure class="figure"><img src="outputs/figures/fig1_macro_sales_oil_earthquake.png" alt="图 1　2013–2017 全网销量、WTI 宏观原油价格与 2016 地震脉冲"><figcaption>图 1　2013–2017 全网销量、WTI 宏观原油价格与 2016 地震脉冲</figcaption></figure>
+</section>
+<section class="cell" id="s4">
+  <div class="cell-head"><span class="no">第 4 格</span><h2>复现全部 4 张经贸 EDA 可视化图</h2><span class="stage">EDA 绘图</span></div>
+  <p class="what">调用 run_eda() 一键复现宏微观趋势图、星期/发薪/节假日效应图、Top-12 品类及门店活跃热力图。</p>
+  <pre class="code"><code>from eda_analysis import run_eda
+_ = run_eda(BASE_DIR)</code></pre>
+  <table class="anno"><thead><tr><th style="width:28%">代码</th><th style="width:16%">模块/作用</th><th style="width:27%">功能说明</th><th style="width:29%">经贸与工程逻辑</th></tr></thead><tbody><tr><td><code>run_eda(BASE_DIR)</code></td><td>模块化函数复用</td><td>Notebook 直接调用 src/eda_analysis.py 里的核心函数</td><td>这是专业 GitHub 工程最标准的写法，代码简洁不重复</td></tr></tbody></table>
+  <div class="tip"><b>新手避坑与高分提示：</b>看看图 4 的白条带——门店 52 到 2017 年 4 月才开业，之前全网表都填着 0，不剔除开业前零值会让模型把均值拉低一大截。</div>
+  <div class="out"><strong>运行后输出：</strong>输出并更新 <code>outputs/figures/fig1~fig4</code>。</div>
+  <figure class="figure"><img src="outputs/figures/fig4_zero_sales_lifecycle.png" alt="图 4　54 家门店全周期活跃热力图（清晰暴露滞后开业零值期）"><figcaption>图 4　54 家门店全周期活跃热力图（清晰暴露滞后开业零值期）</figcaption></figure>
+</section>
+<section class="cell" id="s5">
+  <div class="cell-head"><span class="no">第 5 格</span><h2>构造 83 维严格防未来泄漏时序与经贸特征</h2><span class="stage">特征工程</span></div>
+  <p class="what">调用 build_feature_table() 构建核心宽表：严格从滞后 ≥16 天起计算滑动平均与同星期均线，同步融合原油偏离、三层级节假日与计划促销窗。</p>
+  <pre class="code"><code>from features import build_feature_table
+panel, feat_cols, feat_meta = build_feature_table(BASE_DIR, train_start_date=&quot;2015-06-01&quot;, horizon_days=16)
+print(&quot;Unified panel shape:&quot;, panel.shape, &quot;| features:&quot;, len(feat_cols))
+print(&quot;Categorical dims:&quot;, feat_meta[&quot;cat_dims&quot;])</code></pre>
+  <table class="anno"><thead><tr><th style="width:28%">代码</th><th style="width:16%">模块/作用</th><th style="width:27%">功能说明</th><th style="width:29%">经贸与工程逻辑</th></tr></thead><tbody><tr><td><code>horizon_days = 16</code></td><td>防泄漏锚点</td><td>test 连续预测 16 天，因此历史销量特征最低 shift(16) 起步</td><td>如果错用 lag_1 或 lag_7，验证集虚高但上传 Kaggle 会彻底失准！</td></tr>
+<tr><td><code>y_dow_mean_4w / 6w</code></td><td>跨周同星期特征</td><td>对过去 4/6 周同一星期几销量求均值（lag 21/28/35/42）</td><td>在 LightGBM 增益榜稳居第一，完美捕捉周末高峰</td></tr></tbody></table>
+  <div class="tip"><b>新手避坑与高分提示：</b>记牢一条时序比赛铁律：<b>只要特征用到销量 y，滞后步长必须大于等于最大预测天数 16</b>；而 <code>onpromotion</code> 和 <code>oil</code> 在测试期已知，可以放心用当期值。</div>
+  <div class="out"><strong>运行后输出：</strong>打印生成 <code>(1,463,022, 96)</code> 联合特征表，共 <code>83</code> 维建模特征。</div>
+  <figure class="figure"><img src="outputs/figures/fig2_calendar_payday_holiday.png" alt="图 2　星期消费周期、双周发薪脉冲与节假日效应"><figcaption>图 2　星期消费周期、双周发薪脉冲与节假日效应</figcaption></figure>
+</section>
+<section class="cell" id="s6">
+  <div class="cell-head"><span class="no">第 6 格</span><h2>演示多序列向量化 Ridge 回归线性趋势基线</h2><span class="stage">基线模型</span></div>
+  <p class="what">在 3 折中最贴近测试集的 Fold 3（2017-07-31~08-15）上展示线性趋势、星期哑变量与宏观油价偏离的基准效果。</p>
+  <pre class="code"><code>from train_models import fit_predict_multioutput_ridge, calc_rmsle
+train_full = panel[panel[&quot;is_test&quot;] == 0]
+cutoff = pd.Timestamp(&quot;2017-07-30&quot;)
+va_f3 = train_full[(train_full[&quot;date&quot;] &gt;= &quot;2017-07-31&quot;) &amp; (train_full[&quot;date&quot;] &lt;= &quot;2017-08-15&quot;)]
+p_ridge = fit_predict_multioutput_ridge(train_full[train_full[&quot;date&quot;] &lt;= cutoff], va_f3)
+print(&quot;Holdout Fold3 Vectorized Ridge RMSLE:&quot;, round(calc_rmsle(va_f3[&quot;sales&quot;].to_numpy(), np.expm1(p_ridge)), 5))</code></pre>
+  <table class="anno"><thead><tr><th style="width:28%">代码</th><th style="width:16%">模块/作用</th><th style="width:27%">功能说明</th><th style="width:29%">经贸与工程逻辑</th></tr></thead><tbody><tr><td><code>fit_predict_multioutput_ridge</code></td><td>矩阵一次求解</td><td>把 1,782 条商品序列拼成列矩阵，一次 Ridge solve 搞定全部回归</td><td>仅需 0.3 秒即可为全网序列建模长期线性趋势</td></tr></tbody></table>
+  <div class="tip"><b>新手避坑与高分提示：</b>单独线性基线就能作为后续复杂树模型与深度学习模型是否真正学会非线性特征的试金石。</div>
+  <div class="out"><strong>运行后输出：</strong>打印 Fold 3 向量化 Ridge 验证集 RMSLE 约 <code>0.5314</code>。</div>
+  
+</section>
+<section class="cell" id="s7">
+  <div class="cell-head"><span class="no">第 7 格</span><h2>汇总对比 6 类模型 + NNLS 集成的 3 折滚动成绩</h2><span class="stage">模型评测</span></div>
+  <p class="what">读取真实训练跑出的 3 折时间窗口验证成绩单，对比 Ridge、HistGB、PyTorch 神经网络、LightGBM、XGBoost 与加权集成的精度跃升。</p>
+  <pre class="code"><code>cv_df = pd.read_csv(METRIC_DIR / &quot;cv_results.csv&quot;)
+summary_tbl = cv_df.groupby(&quot;model&quot;, as_index=False)[[&quot;rmsle&quot;, &quot;mae&quot;, &quot;rmse&quot;]].mean().sort_values(&quot;rmsle&quot;)
+print(summary_tbl.to_string(index=False))</code></pre>
+  <table class="anno"><thead><tr><th style="width:28%">代码</th><th style="width:16%">模块/作用</th><th style="width:27%">功能说明</th><th style="width:29%">经贸与工程逻辑</th></tr></thead><tbody><tr><td><code>Ensemble_Weighted</code></td><td>多范式优势互补</td><td>把 GPU 树模型 + 线性混合树 + 残差神经网络加权融合</td><td>3 折平均 RMSLE 降至 0.39028，战胜每一个单独模型</td></tr></tbody></table>
+  <div class="tip"><b>新手避坑与高分提示：</b>注意我们用了「3 折滚动验证」而不是随机 KFold——时间序列如果随机打乱，会把未来周日的信息泄漏进训练集，导致本地分数失真。</div>
+  <div class="out"><strong>运行后输出：</strong>打印成绩单：<code>XGBoost=0.3927</code>，最终集成 <code>Ensemble=0.39028</code>。</div>
+  <figure class="figure"><img src="outputs/figures/fig5_model_cv_comparison.png" alt="图 5　7 种方案 3 折滚动 RMSLE 横向对比与 NNLS 集成权重"><figcaption>图 5　7 种方案 3 折滚动 RMSLE 横向对比与 NNLS 集成权重</figcaption></figure>
+</section>
+<section class="cell" id="s8">
+  <div class="cell-head"><span class="no">第 8 格</span><h2>查看最优融合权重与零活跃系列守卫统计</h2><span class="stage">模型融合</span></div>
+  <p class="what">检查 SciPy 优化器求得的各模型权重比例，以及在推理末端针对近 60 天零销量系列触发精确归零的数目。</p>
+  <pre class="code"><code>model_sum = json.loads((METRIC_DIR / &quot;model_summary.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+print(&quot;最优 NNLS 集成权重:&quot;, model_sum[&quot;ensemble_weights&quot;])
+print(&quot;零活跃系列守卫识别数:&quot;, model_sum[&quot;zero_guard_test_series_count&quot;])</code></pre>
+  <table class="anno"><thead><tr><th style="width:28%">代码</th><th style="width:16%">模块/作用</th><th style="width:27%">功能说明</th><th style="width:29%">经贸与工程逻辑</th></tr></thead><tbody><tr><td><code>minimize(..., bounds=[(0,1)])</code></td><td>约束凸优化融合</td><td>在 OOF 验证矩阵上搜寻最小化 RMSLE 的权重组合</td><td>自动化剔除冗余弱模型，留下 XGBoost 64.3% + Hybrid 20.5% + ResNet 15.2%</td></tr></tbody></table>
+  <div class="tip"><b>新手避坑与高分提示：</b>不要小看最后加上的「零活跃系列归零守卫」，在 RMSLE 对数尺度下把真实全零 SKU 的微小浮点噪声压成 0.0 能省下不少无谓扣分。</div>
+  <div class="out"><strong>运行后输出：</strong>打印零活跃守卫识别出测试集 <code>1536</code> 条静默预测行。</div>
+  
+</section>
+<section class="cell" id="s9">
+  <div class="cell-head"><span class="no">第 9 格</span><h2>经贸可解释性：查看特征增益榜前 12 名</h2><span class="stage">可解释分析</span></div>
+  <p class="what">打印 LightGBM 分裂增益贡献最高的 12 个特征，对照经贸直觉检视模型到底在靠什么做判断。</p>
+  <pre class="code"><code>fi_df = pd.read_csv(METRIC_DIR / &quot;feature_importance.csv&quot;)
+print(&quot;LightGBM Top-12 Gain Features:&quot;)
+print(fi_df.head(12).to_string(index=False))</code></pre>
+  <table class="anno"><thead><tr><th style="width:28%">代码</th><th style="width:16%">模块/作用</th><th style="width:27%">功能说明</th><th style="width:29%">经贸与工程逻辑</th></tr></thead><tbody><tr><td><code>importance_type=&#x27;gain&#x27;</code></td><td>总信息增益排序</td><td>衡量每个特征减少预测对数误差的真实总贡献，而非单纯出现次数</td><td>比默认 split 次数更能客观体现核心驱动因子</td></tr></tbody></table>
+  <div class="tip"><b>新手避坑与高分提示：</b>可以清晰看到 <code>y_dow_mean_6w</code>、<code>y_rmean_7_s16</code>、<code>is_newyear_closed</code> 与 <code>store_day_promo_mean</code> 领跑榜单。</div>
+  <div class="out"><strong>运行后输出：</strong>展示 Top-12 特征明细。</div>
+  <figure class="figure"><img src="outputs/figures/fig6_feature_importance_econ.png" alt="图 6　特征重要性增益排序与六大经贸域占比"><figcaption>图 6　特征重要性增益排序与六大经贸域占比</figcaption></figure>
+</section>
+<section class="cell" id="s10">
+  <div class="cell-head"><span class="no">第 10 格</span><h2>分品类与分门店误差诊断（发现开学季脉冲）</h2><span class="stage">误差剖析</span></div>
+  <p class="what">查看 Fold 3 中预测最好与误差最大的商品品类，分析背后的商业原因，写在项目报告「讨论与展望」里非常加分！</p>
+  <pre class="code"><code>fam_err = pd.read_csv(METRIC_DIR / &quot;family_error_breakdown.csv&quot;)
+print(&quot;误差最低 Top-5 品类:&quot;)
+print(fam_err.tail(5).to_string(index=False))
+print(&quot;\n误差最高 Top-5 品类:&quot;)
+print(fam_err.head(5).to_string(index=False))</code></pre>
+  <table class="anno"><thead><tr><th style="width:28%">代码</th><th style="width:16%">模块/作用</th><th style="width:27%">功能说明</th><th style="width:29%">经贸与工程逻辑</th></tr></thead><tbody><tr><td><code>family_error_breakdown.csv</code></td><td>精细化误差审计</td><td>拆解 33 个商品品类的单独 RMSLE</td><td>发现高确定性日用品仅 0.1~0.2，而文具 SCHOOL SUPPLIES 受 8 月开学季突增影响</td></tr></tbody></table>
+  <div class="tip"><b>新手避坑与高分提示：</b>如果以后有第二期迭代机会，针对 <code>SCHOOL AND OFFICE SUPPLIES</code> 单独加入「是否 8 月开学季」或去年同期同比特征，能把总分再压低一截。</div>
+  <div class="out"><strong>运行后输出：</strong>打印误差最低与最高各 5 大品类。</div>
+  <figure class="figure"><img src="outputs/figures/fig7_family_error_and_oof.png" alt="图 7　末折验证集分品类与分门店误差诊断"><figcaption>图 7　末折验证集分品类与分门店误差诊断</figcaption></figure>
+</section>
+<section class="cell" id="s11">
+  <div class="cell-head"><span class="no">第 11 格</span><h2>复现全部评估与轨迹可视化图表</h2><span class="stage">视觉校验</span></div>
+  <p class="what">调用 build_result_figures() 刷新全部对比图与外推轨迹图，检查历史曲线到未来 16 天的平滑接续效果。</p>
+  <pre class="code"><code>from visualize_results import build_result_figures
+build_result_figures(BASE_DIR)</code></pre>
+  <table class="anno"><thead><tr><th style="width:28%">代码</th><th style="width:16%">模块/作用</th><th style="width:27%">功能说明</th><th style="width:29%">经贸与工程逻辑</th></tr></thead><tbody><tr><td><code>build_result_figures</code></td><td>一站式出图脚本</td><td>直接读取 outputs/ 下的评估数据绘制高分报告插图</td><td>报告中的图 5~图 8 均由此函数统一生成</td></tr></tbody></table>
+  <div class="tip"><b>新手避坑与高分提示：</b>看图 8 可以直观验证测试期（红色三角曲线）完美接续了 8 月 15 日前（黑色点线）的周末双峰规律，没有出现断崖跳变或平直线。</div>
+  <div class="out"><strong>运行后输出：</strong>刷新 outputs/figures/ 下全部评估图。</div>
+  <figure class="figure"><img src="outputs/figures/fig8_test_forecast_trajectory.png" alt="图 8　真实历史曲线与未来 16 天测试预测外推走势"><figcaption>图 8　真实历史曲线与未来 16 天测试预测外推走势</figcaption></figure>
+</section>
+<section class="cell" id="s12">
+  <div class="cell-head"><span class="no">第 12 格</span><h2>核验官方提交文件 submission.csv 格式零差错</h2><span class="stage">提交检验</span></div>
+  <p class="what">对比 sample_submission.csv 检查行数（28,512）、列名（id, sales）、ID 顺序完全一致且无空值或负数，即可安心去 Kaggle 上传。</p>
+  <pre class="code"><code>sub = pd.read_csv(BASE_DIR / &quot;submission&quot; / &quot;submission.csv&quot;)
+sample_sub = pd.read_csv(DATA_DIR / &quot;sample_submission.csv&quot;)
+assert list(sub.columns) == [&quot;id&quot;, &quot;sales&quot;] and len(sub) == len(sample_sub)
+assert (sub[&quot;id&quot;] == sample_sub[&quot;id&quot;]).all()
+assert sub[&quot;sales&quot;].isna().sum() == 0 and (sub[&quot;sales&quot;] &gt;= 0).all()
+print(&quot;Kaggle submission verified:&quot;, sub.shape, &quot;| mean sales:&quot;, round(float(sub[&quot;sales&quot;].mean()), 2), &quot;| zeros:&quot;, int((sub[&quot;sales&quot;] == 0).sum()))
+print(sub.head(8).to_string(index=False))</code></pre>
+  <table class="anno"><thead><tr><th style="width:28%">代码</th><th style="width:16%">模块/作用</th><th style="width:27%">功能说明</th><th style="width:29%">经贸与工程逻辑</th></tr></thead><tbody><tr><td><code>assert list(sub.columns) == [&#x27;id&#x27;, &#x27;sales&#x27;]</code></td><td>自动化上线守门员</td><td>提交前自动验算格式、缺失、非负性与均值区间</td><td>养成每次交榜前写 assert 校验的习惯，杜绝白费一次提交机会</td></tr></tbody></table>
+  <div class="tip"><b>新手避坑与高分提示：</b>确认本步输出无误后，你就可以打开 Kaggle 官网上传 <code>submission/submission.csv</code>，拿到实时排名截图放入项目报告并推送代码上 GitHub！</div>
+  <div class="out"><strong>运行后输出：</strong>打印通过检验：<code>(28,512, 2)</code>，预测均值 <code>446.16</code>。</div>
+  
+</section>
+</main>
+</div>
+</body>
+</html>

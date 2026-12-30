@@ -1,0 +1,83 @@
+{
+  "n_features": 83,
+  "train_active_rows": 996009,
+  "folds": [
+    {
+      "name": "Fold1",
+      "start": "2017-06-29",
+      "end": "2017-07-14"
+    },
+    {
+      "name": "Fold2",
+      "start": "2017-07-15",
+      "end": "2017-07-30"
+    },
+    {
+      "name": "Fold3",
+      "start": "2017-07-31",
+      "end": "2017-08-15"
+    }
+  ],
+  "mean_cv": [
+    {
+      "model": "Ensemble_Weighted",
+      "rmsle": 0.39028,
+      "mae": 61.16866666666667,
+      "rmse": 222.08366666666666
+    },
+    {
+      "model": "XGBoost",
+      "rmsle": 0.39268,
+      "mae": 60.83166666666667,
+      "rmse": 225.80066666666667
+    },
+    {
+      "model": "LightGBM",
+      "rmsle": 0.39622666666666667,
+      "mae": 61.900666666666666,
+      "rmse": 235.716
+    },
+    {
+      "model": "HistGB",
+      "rmsle": 0.39681000000000005,
+      "mae": 61.52533333333333,
+      "rmse": 227.59900000000002
+    },
+    {
+      "model": "PyTorch_ResNet",
+      "rmsle": 0.40495,
+      "mae": 100.34966666666666,
+      "rmse": 370.113
+    },
+    {
+      "model": "Hybrid_Ridge_LGBM",
+      "rmsle": 0.4115933333333333,
+      "mae": 74.759,
+      "rmse": 411.59166666666664
+    },
+    {
+      "model": "Ridge_Trend",
+      "rmsle": 0.45748000000000005,
+      "mae": 89.204,
+      "rmse": 465.8156666666667
+    }
+  ],
+  "ensemble_weights": {
+    "Ridge_Trend": 0.0,
+    "HistGB": 0.0,
+    "PyTorch_ResNet": 0.1517,
+    "XGBoost": 0.6431,
+    "LightGBM": 0.0,
+    "Hybrid_Ridge_LGBM": 0.2052
+  },
+  "best_iters": {
+    "lgb_median": 286,
+    "xgb_median": 320,
+    "hyb_median": 300
+  },
+  "zero_guard_test_series_count": 1536,
+  "submission_rows": 28512,
+  "submission_mean_sales": 446.16,
+  "submission_zero_ratio": 0.0541,
+  "elapsed_sec": 391.4
+}
